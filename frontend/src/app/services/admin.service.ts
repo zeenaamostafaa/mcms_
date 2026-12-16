@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from './auth.service';
 
-const API = 'http://localhost:5000/api/v1';
+const API = '/api/v1';
 
 @Injectable({ providedIn: 'root' })
 export class AdminService {

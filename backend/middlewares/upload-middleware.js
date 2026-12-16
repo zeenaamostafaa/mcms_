@@ -1,11 +1,10 @@
-const fs = require("fs");
-fs.mkdirSync("uploads", { recursive: true });
 const multer = require("multer");
 const path = require("path");
+const { UPLOAD_DIR } = require("../upload-dir");
 
 const storage = multer.diskStorage({
- destination: (req, file, cb) => {
-  cb(null, "uploads/");
+  destination: (req, file, cb) => {
+    cb(null, UPLOAD_DIR);
   },
   filename: (req, file, cb) => {
     const uniqueName = Date.now() + "-" + Math.round(Math.random() * 1e9);
