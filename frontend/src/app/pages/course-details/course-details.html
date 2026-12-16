@@ -27,7 +27,7 @@
           </div>
           <p style="margin:10px 0 0 43px; font-size:13px; color:#666;">{{ lesson.content }}</p>
           <a *ngIf="lesson.videoUrl" [href]="lesson.videoUrl" target="_blank" style="margin:8px 0 0 43px; font-size:13px;">▶ Watch Video</a>
-          <a *ngIf="lesson.resourceFile" [href]="'http://localhost:5000/uploads/' + lesson.resourceFile" target="_blank" style="margin:8px 0 0 43px; font-size:13px;">📄 Download Resource</a>
+          <a *ngIf="lesson.resourceFile" [href]="'/uploads/' + lesson.resourceFile" target="_blank" style="margin:8px 0 0 43px; font-size:13px;">📄 Download Resource</a>
         </div>
         <p *ngIf="lessons.length === 0">No lessons added yet.</p>
       </div>

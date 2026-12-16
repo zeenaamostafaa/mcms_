@@ -1,8 +1,13 @@
-const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
+const Stripe = require("stripe");
 const Course = require("../models/course-model");
 
 exports.createCheckoutSession = async (req, res) => {
   try {
+    if (!process.env.STRIPE_SECRET_KEY) {
+      return res.status(503).json({ status: "error", message: "Payments are not configured yet" });
+    }
+    const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
+    const clientUrl = process.env.CLIENT_URL || `${req.protocol}://${req.get("host")}`;
     const course = await Course.findById(req.body.courseId);
     if (!course) {
       return res.status(404).json({ status: "error", message: "Course not found" });
@@ -21,8 +26,8 @@ exports.createCheckoutSession = async (req, res) => {
           quantity: 1,
         },
       ],
-      success_url: `${process.env.CLIENT_URL}/payment-success?courseId=${course._id}`,
-      cancel_url: `${process.env.CLIENT_URL}/course/${course._id}`,
+      success_url: `${clientUrl}/payment-success?courseId=${course._id}`,
+      cancel_url: `${clientUrl}/course/${course._id}`,
       metadata: {
         courseId: course._id.toString(),
         studentId: req.user.id.toString(),

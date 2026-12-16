@@ -28,6 +28,6 @@ export class MyEnrollments implements OnInit {
 
   imageUrl(course: any) {
     return course.thumbnail && course.thumbnail !== 'default-course.jpg'
-      ? `http://localhost:5000/uploads/${course.thumbnail}` : null;
+      ? `/uploads/${course.thumbnail}` : null;
   }
 }

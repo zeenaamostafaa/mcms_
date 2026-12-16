@@ -70,7 +70,7 @@ export class CourseDetails implements OnInit {
 
   imageUrl() {
     return this.course?.thumbnail && this.course.thumbnail !== 'default-course.jpg'
-      ? `http://localhost:5000/uploads/${this.course.thumbnail}` : null;
+      ? `/uploads/${this.course.thumbnail}` : null;
   }
 
   enroll() {

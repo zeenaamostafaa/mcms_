@@ -38,7 +38,7 @@ export class Profile implements OnInit {
 
   avatarUrl() {
     return this.profileUser?.profileImage && this.profileUser.profileImage !== 'default-user.jpg'
-      ? `http://localhost:5000/uploads/${this.profileUser.profileImage}` : null;
+      ? `/uploads/${this.profileUser.profileImage}` : null;
   }
 
   onFileSelected(event: any) { this.editFile = event.target.files[0]; }
@@ -49,7 +49,7 @@ saveChanges() {
   formData.append('phone', this.editPhone);
   if (this.editFile) formData.append('profileImage', this.editFile);
 
-  fetch('http://localhost:5000/api/v1/auth/update-me', {
+  fetch('/api/v1/auth/update-me', {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${this.auth.getToken()}` },
     body: formData
