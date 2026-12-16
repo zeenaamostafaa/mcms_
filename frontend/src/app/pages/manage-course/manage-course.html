@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+<main class="home-main">
+ <button class="btn-manage" style="display:inline-block; margin-bottom:20px; border:none; cursor:pointer;" (click)="goToSubmissions()">View Submissions</button>
+
+  <div class="profile-card" style="max-width:700px; margin-bottom:25px;">
+    <h3 style="text-align:left; margin-bottom:20px;">Course Content</h3>
+    <input type="text" [(ngModel)]="editTitle" placeholder="Title" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:12px;">
+    <textarea [(ngModel)]="editDescription" placeholder="Description" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:12px;"></textarea>
+    <select [(ngModel)]="editCategory" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:12px;">
+      <option>Web Development</option><option>Data Science</option><option>Design</option><option>Business</option><option>Other</option>
+    </select>
+    <input type="number" [(ngModel)]="editPrice" placeholder="Price" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:12px;">
+    <input type="number" [(ngModel)]="editDuration" placeholder="Duration" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:12px;">
+    <input type="file" (change)="onThumbnailSelected($event)" style="width:100%; margin-bottom:12px;">
+
+    <button class="enroll-btn" style="width:100%;" (click)="saveCourse()">Save Course Changes</button>
+  </div>
+
+  <div class="profile-card" style="max-width:700px;">
+    <h3 style="text-align:left; margin-bottom:20px;">Lessons</h3>
+    <div id="lessons-list">
+      <div class="manage-lesson-item" *ngFor="let lesson of lessons">
+        <span>{{ lesson.order }}. {{ lesson.title }}</span>
+        <div class="lesson-actions">
+          <button class="btn-manage" (click)="startEditLesson(lesson)">Edit</button>
+          <button class="btn-delete" (click)="deleteLesson(lesson._id)">Delete</button>
+        </div>
+      </div>
+      <p *ngIf="lessons.length === 0">No lessons yet.</p>
+    </div>
+    <hr style="margin:20px 0; border:none; border-top:1px solid #eee;">
+    <h4 style="text-align:left; margin-bottom:12px; color:var(--navy);">{{ editingLessonId ? 'Edit Lesson' : 'Add New Lesson' }}</h4>
+    <input type="text" [(ngModel)]="lessonTitle" placeholder="Lesson title" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:12px;">
+    <textarea [(ngModel)]="lessonContent" placeholder="Lesson content" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:12px;"></textarea>
+    <input type="text" [(ngModel)]="lessonVideo" placeholder="Video URL (optional)" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:12px;">
+    <input *ngIf="!editingLessonId" type="file" (change)="onResourceSelected($event)" style="width:100%; margin-bottom:12px;">
+    <input type="number" [(ngModel)]="lessonOrder" placeholder="Order" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:12px;">
+    <div style="display:flex; gap:10px;">
+      <button class="enroll-btn" style="width:100%;" (click)="saveLesson()">{{ editingLessonId ? 'Save Changes' : 'Add Lesson' }}</button>
+      <button *ngIf="editingLessonId" class="btn-manage" style="white-space:nowrap;" (click)="cancelEditLesson()">Cancel</button>
+    </div>
+  </div>
+</main>

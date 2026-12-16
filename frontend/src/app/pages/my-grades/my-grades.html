@@ -1,0 +1,17 @@
+<app-navbar></app-navbar>
+<main class="home-main">
+  <h1 class="page-title">My Grades</h1>
+  <p *ngIf="submissions.length === 0">You haven't submitted any assignments yet.</p>
+  <div class="profile-card" style="max-width:800px;" *ngIf="submissions.length > 0">
+    <div class="manage-lesson-item" style="flex-direction:column; align-items:flex-start;" *ngFor="let s of submissions">
+      <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+        <strong>{{ s.course?.title || 'Unknown course' }}</strong>
+        <span class="grade-badge" [ngClass]="s.grade !== null ? 'grade-graded' : 'grade-pending'">
+          {{ s.grade !== null ? s.grade + '/100' : 'Not graded yet' }}
+        </span>
+      </div>
+      <p style="margin:8px 0; font-size:13px; color:#666;">{{ s.submissionText }}</p>
+      <p *ngIf="s.feedback" style="font-size:13px;"><strong>Feedback:</strong> {{ s.feedback }}</p>
+    </div>
+  </div>
+</main>

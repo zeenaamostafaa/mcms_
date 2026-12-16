@@ -1,0 +1,33 @@
+function make() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Step 1: Dough is ready");
+      resolve();
+    }, 1000);
+  });
+}
+ 
+function add() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Step 2: Toppings added");
+      resolve();
+    }, 1000);
+  });
+}
+ 
+function bake() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Step 3: Pizza baked");
+      resolve();
+    }, 1000);
+  });
+}
+ 
+ make (make)
+ .then (add)
+ .then (bake)
+ .then ( () => {
+    console.log ("pizza is ready");
+ })

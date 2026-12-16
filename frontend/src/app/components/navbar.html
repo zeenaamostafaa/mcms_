@@ -1,0 +1,16 @@
+<nav class="navbar">
+  <div class="navbar-logo">MCMS</div>
+  <div class="navbar-links">
+    <a routerLink="/home">Home</a>
+    <a routerLink="/my-courses" *ngIf="isStaff()">My Courses</a>
+    <a routerLink="/my-lessons" *ngIf="isStaff()">My Lessons</a>
+    <a routerLink="/dashboard" *ngIf="isStudent()">Dashboard</a>
+    <a routerLink="/my-enrollments" *ngIf="isStudent()">My Enrollments</a>
+    <a routerLink="/my-grades" *ngIf="isStudent()">My Grades</a>
+    <a routerLink="/admin-panel" *ngIf="isAdmin()">Admin Panel</a>
+  </div>
+  <div class="navbar-user">
+    <a routerLink="/profile" class="profile-link">Hi, {{ user?.name }} ({{ user?.role }})</a>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+</nav>

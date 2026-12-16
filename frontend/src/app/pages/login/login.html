@@ -1,0 +1,36 @@
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="circle circle-top"></div>
+    <div class="circle circle-outline"></div>
+    <div class="circle circle-big"></div>
+    <div class="circle circle-small-white"></div>
+    <div class="circle-x">✕</div>
+    <div class="circle circle-ring"></div>
+    <div class="circle circle-ring-fill"></div>
+    <div class="circle circle-dot-blue"></div>
+    <div class="dots dots-top"></div>
+    <div class="dots dots-bottom"></div>
+    <div class="auth-left-content">
+      <p class="tagline">Access Made Effortless</p>
+      <h1 class="brand" data-text="MCMS">MCMS</h1>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <h2>Welcome Back!</h2>
+      <form (ngSubmit)="onSubmit()">
+        <label>Email Address <span class="required">*</span></label>
+        <input type="email" [(ngModel)]="email" name="email" required>
+
+        <label>Password <span class="required">*</span></label>
+        <input type="password" [(ngModel)]="password" name="password" required>
+
+
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+      <div class="divider">OR</div>
+      <a routerLink="/register" class="btn-primary btn-link">Register Now</a>
+    </div>
+  </div>
+</div>

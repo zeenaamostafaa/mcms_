@@ -1,0 +1,21 @@
+<app-navbar></app-navbar>
+<main class="home-main">
+  <h1 class="page-title">My Enrollments</h1>
+  <p *ngIf="enrollments.length === 0">You haven't enrolled in any courses yet.</p>
+  <div class="courses-grid" *ngIf="enrollments.length > 0">
+    <div class="course-card" *ngFor="let e of enrollments" (click)="goToDetails(e.course._id)" style="cursor:pointer;">
+      <div class="course-card-image">
+        <img *ngIf="imageUrl(e.course)" [src]="imageUrl(e.course)" style="width:100%; height:100%; object-fit:cover;">
+        <span *ngIf="!imageUrl(e.course)">No Image</span>
+      </div>
+      <div class="course-card-body">
+        <span class="course-category">{{ e.course.category }}</span>
+        <h3 class="course-title">{{ e.course.title }}</h3>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" [style.width.%]="e.progress"></div>
+        </div>
+        <div class="progress-label">{{ e.progress }}% complete</div>
+      </div>
+    </div>
+  </div>
+</main>

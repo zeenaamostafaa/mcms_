@@ -1,0 +1,19 @@
+<h1 class="page-title">Manage Users</h1>
+<table class="users-table">
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
+  <tbody>
+    <tr *ngFor="let u of users">
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+      <td>
+        <select (change)="changeRole(u._id, $event)">
+          <option value="student" [selected]="u.role === 'student'">Student</option>
+          <option value="instructor" [selected]="u.role === 'instructor'">Instructor</option>
+          <option value="teacher assistant" [selected]="u.role === 'teacher assistant'">Teacher Assistant</option>
+          <option value="admin" [selected]="u.role === 'admin'">Admin</option>
+        </select>
+      </td>
+      <td><button class="btn-delete" (click)="deleteUser(u._id)">Delete</button></td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,48 @@
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="circle circle-top"></div>
+    <div class="circle circle-outline"></div>
+    <div class="circle circle-big"></div>
+    <div class="circle circle-small-white"></div>
+    <div class="circle-x">✕</div>
+    <div class="circle circle-ring"></div>
+    <div class="circle circle-ring-fill"></div>
+    <div class="circle circle-dot-blue"></div>
+    <div class="dots dots-top"></div>
+    <div class="dots dots-bottom"></div>
+    <div class="auth-left-content">
+      <p class="tagline">Access Made Effortless</p>
+      <h1 class="brand" data-text="MCMS">MCMS</h1>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <h2>Create Account</h2>
+      <form (ngSubmit)="onSubmit()">
+        <label>Full Name <span class="required">*</span></label>
+        <input type="text" [(ngModel)]="name" name="name" required>
+        <label>Email Address <span class="required">*</span></label>
+        <input type="email" [(ngModel)]="email" name="email" required>
+        <label>Password <span class="required">*</span></label>
+        <input type="password" [(ngModel)]="password" name="password" required minlength="6">
+        <label>Phone Number</label>
+        <input type="text" [(ngModel)]="phone" name="phone">
+        <label>I am a</label>
+        <select [(ngModel)]="role" name="role">
+          <option value="student">Student</option>
+          <option value="instructor">Instructor</option>
+          <option value="teacher assistant">Teacher Assistant</option>
+          <option value="admin">Admin</option>
+        </select>
+        <div *ngIf="role === 'admin'">
+          <label>Admin Invite Token <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="adminToken" name="adminToken">
+        </div>
+      
+        <button type="submit" class="btn-primary">Register</button>
+      </form>
+      <div class="divider">OR</div>
+      <a routerLink="/login" class="btn-primary btn-link">Back to Login</a>
+    </div>
+  </div>
+</div>

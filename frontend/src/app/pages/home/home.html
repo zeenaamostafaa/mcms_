@@ -1,0 +1,25 @@
+<app-navbar></app-navbar>
+<main class="home-main">
+  <h1 class="page-title">Explore Courses</h1>
+  <p *ngIf="loading">Loading courses...</p>
+  <p *ngIf="!loading && courses.length === 0">No courses available yet.</p>
+  <div class="courses-grid" *ngIf="!loading && courses.length > 0">
+    <div class="course-card" *ngFor="let course of courses" (click)="goToDetails(course._id)" style="cursor:pointer;">
+      <div class="course-card-image">
+        <img *ngIf="imageUrl(course)" [src]="imageUrl(course)" [alt]="course.title" style="width:100%; height:100%; object-fit:cover;">
+        <span *ngIf="!imageUrl(course)">No Image</span>
+      </div>
+      <div class="course-card-body">
+        <span class="course-category">{{ course.category }}</span>
+        <h3 class="course-title">{{ course.title }}</h3>
+        <p class="course-description">{{ course.description }}</p>
+        <div class="course-footer">
+          <span class="course-price">${{ course.price }}</span>
+          <span class="course-duration">{{ course.duration }} hrs</span>
+        </div>
+        <button *ngIf="user?.role === 'student' && !isEnrolled(course._id)" class="card-enroll-btn" (click)="enroll(course._id, $event)">Enroll Now</button>
+       <span *ngIf="user?.role === 'student' && isEnrolled(course._id)" class="badge-done" style="display:inline-block; padding:8px; border-radius:20px; text-align:center; width:100%; margin-top:15px; font-size:12px; font-weight:700;">Already Enrolled</span>
+      </div>
+    </div>
+  </div>
+</main>

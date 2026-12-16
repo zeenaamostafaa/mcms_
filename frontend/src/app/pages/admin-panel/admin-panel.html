@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+<main class="home-main">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h1 class="page-title" style="margin-bottom:0;">Manage Users</h1>
+    <button class="enroll-btn" (click)="generateToken()">Generate Admin Token</button>
+  </div>
+
+  <div class="profile-card" *ngIf="showGeneratedToken">
+    <p style="text-align:left; font-weight:600; margin-bottom:10px;">New Admin Invite Token:</p>
+    <p style="text-align:left; font-family:monospace; background:var(--light-grey); padding:12px; border-radius:8px; word-break:break-all;">{{ generatedToken }}</p>
+  </div>
+
+  <div class="profile-card" style="margin-top:20px; max-width:900px;">
+      <h3 style="text-align:left; margin-bottom:15px;">Admin Invite Tokens History</h3>
+    <div class="token-row" *ngFor="let t of tokens">
+      <span class="token-value">{{ t.token }}</span>
+      <span>Created by: {{ t.createdBy?.name || 'Unknown' }}</span>
+      <span>{{ t.isUsed ? ('Used by: ' + (t.usedBy?.name || 'Unknown')) : 'Not used yet' }}</span>
+      <span [ngClass]="t.isUsed ? 'token-status-used' : 'token-status-unused'">{{ t.isUsed ? 'Used' : 'Available' }}</span>
+      <button class="btn-delete-x" (click)="deleteToken(t._id)">✕</button>
+    </div>
+    <p *ngIf="tokens.length === 0">No invite tokens generated yet.</p>
+  </div>
+
+  <table class="users-table" style="margin-top:20px;">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>
+          <select (change)="changeRole(u._id, $event)">
+            <option value="student" [selected]="u.role === 'student'">Student</option>
+            <option value="instructor" [selected]="u.role === 'instructor'">Instructor</option>
+            <option value="teacher assistant" [selected]="u.role === 'teacher assistant'">Teacher Assistant</option>
+            <option value="admin" [selected]="u.role === 'admin'">Admin</option>
+          </select>
+        </td>
+        <td><button class="btn-delete" (click)="deleteUser(u._id)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+</main>

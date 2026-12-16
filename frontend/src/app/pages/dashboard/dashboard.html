@@ -1,0 +1,76 @@
+<app-navbar></app-navbar>
+
+<main class="dash-main">
+  <div class="dash-header">
+    <div>
+      <p class="dash-greeting">Welcome back 👋</p>
+      <h1 class="dash-title">Your Learning Dashboard</h1>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="dash-circle-card">
+      <svg viewBox="0 0 120 120" class="dash-circle-svg">
+        <circle cx="60" cy="60" r="52" class="dash-circle-track"></circle>
+        <circle
+          cx="60" cy="60" r="52"
+          class="dash-circle-fill"
+          [attr.stroke-dasharray]="326.7"
+          [attr.stroke-dashoffset]="326.7 - (326.7 * avgProgress() / 100)"
+        ></circle>
+      </svg>
+      <div class="dash-circle-label">
+        <span class="dash-circle-number">{{ avgProgress() }}%</span>
+        <span class="dash-circle-text">Avg. Completion</span>
+      </div>
+    </div>
+
+    <div class="dash-stats-col">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon">📚</div>
+        <div>
+          <div class="dash-stat-number">{{ totalCourses() }}</div>
+          <div class="dash-stat-label">Enrolled Courses</div>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon dash-icon-green">✅</div>
+        <div>
+          <div class="dash-stat-number">{{ completed() }}</div>
+          <div class="dash-stat-label">Completed</div>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon dash-icon-blue">⏳</div>
+        <div>
+          <div class="dash-stat-number">{{ inProgress() }}</div>
+          <div class="dash-stat-label">In Progress</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-courses-section">
+    <h3 class="dash-section-title">Course Progress</h3>
+
+    <p *ngIf="enrollments().length === 0" class="dash-empty">
+      You haven't enrolled in any courses yet — head to Home to get started!
+    </p>
+
+    <div class="dash-course-row" *ngFor="let e of enrollments()">
+      <div class="dash-course-info">
+        <span class="dash-course-title">{{ e.course.title }}</span>
+        <span
+          class="dash-course-badge"
+          [ngClass]="e.progress === 100 ? 'badge-done' : (e.progress > 0 ? 'badge-progress' : 'badge-new')"
+        >
+          {{ e.progress === 100 ? 'Completed' : (e.progress > 0 ? 'In Progress' : 'Not Started') }}
+        </span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" [style.width.%]="e.progress"></div>
+      </div>
+      <span class="dash-course-percent">{{ e.progress }}%</span>
+    </div>
+  </div>
+</main>

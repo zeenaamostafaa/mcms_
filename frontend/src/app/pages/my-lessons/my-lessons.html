@@ -1,0 +1,11 @@
+<app-navbar></app-navbar>
+<main class="home-main">
+  <h1 class="page-title">My Lessons</h1>
+  <div class="profile-card" style="max-width:700px;">
+    <div class="manage-lesson-item" *ngFor="let lesson of lessons">
+      <span><strong>{{ lesson.title }}</strong> — {{ lesson.course?.title || 'Unknown course' }}</span>
+      <button class="btn-manage" (click)="manage(lesson.course?._id)">Manage</button>
+    </div>
+    <p *ngIf="lessons.length === 0">No lessons found.</p>
+  </div>
+</main>

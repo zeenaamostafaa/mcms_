@@ -1,0 +1,25 @@
+<app-navbar></app-navbar>
+<main class="details-main">
+  <div class="profile-card" *ngIf="profileUser">
+    <div class="profile-avatar">
+      <img *ngIf="avatarUrl()" [src]="avatarUrl()" [alt]="profileUser.name">
+      <span *ngIf="!avatarUrl()">{{ initials() }}</span>
+    </div>
+    <div class="profile-name">{{ profileUser.name }}</div>
+    <span class="profile-role">{{ profileUser.role }}</span>
+    <div class="profile-info-row"><span class="profile-info-label">Email</span><span class="profile-info-value">{{ profileUser.email }}</span></div>
+    <div class="profile-info-row"><span class="profile-info-label">Phone</span><span class="profile-info-value">{{ profileUser.phone || 'Not provided' }}</span></div>
+  </div>
+
+  <div class="profile-card" style="margin-top:25px;" *ngIf="profileUser">
+    <h3 style="text-align:left; margin-bottom:20px;">Edit Profile</h3>
+    <label style="display:block; text-align:left; font-weight:600; margin-bottom:6px;">Name</label>
+    <input type="text" [(ngModel)]="editName" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:15px;">
+    <label style="display:block; text-align:left; font-weight:600; margin-bottom:6px;">Phone</label>
+    <input type="text" [(ngModel)]="editPhone" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:15px;">
+    <label style="display:block; text-align:left; font-weight:600; margin-bottom:6px;">Profile Picture</label>
+    <input type="file" (change)="onFileSelected($event)" style="width:100%; margin-bottom:15px;">
+   
+    <button class="enroll-btn" style="width:100%;" (click)="saveChanges()">Save Changes</button>
+  </div>
+</main>

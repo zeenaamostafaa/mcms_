@@ -1,0 +1,21 @@
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h1 class="page-title" style="margin-bottom:0;">Admin Tokens</h1>
+  <button class="enroll-btn" (click)="generateToken()">Generate Admin Token</button>
+</div>
+
+<div class="profile-card" *ngIf="showGeneratedToken">
+  <p style="text-align:left; font-weight:600; margin-bottom:10px;">New Admin Invite Token:</p>
+  <p style="text-align:left; font-family:monospace; background:var(--light-grey); padding:12px; border-radius:8px; word-break:break-all;">{{ generatedToken }}</p>
+</div>
+
+<div class="profile-card" style="margin-top:20px; max-width:900px;">
+  <h3 style="text-align:left; margin-bottom:15px;">Admin Invite Tokens History</h3>
+  <div class="token-row" *ngFor="let t of tokens">
+    <span class="token-value">{{ t.token }}</span>
+    <span>Created by: {{ t.createdBy?.name || 'Unknown' }}</span>
+    <span>{{ t.isUsed ? ('Used by: ' + (t.usedBy?.name || 'Unknown')) : 'Not used yet' }}</span>
+    <span [ngClass]="t.isUsed ? 'token-status-used' : 'token-status-unused'">{{ t.isUsed ? 'Used' : 'Available' }}</span>
+    <button class="btn-delete-x" (click)="deleteToken(t._id)">✕</button>
+  </div>
+  <p *ngIf="tokens.length === 0">No invite tokens generated yet.</p>
+</div>

@@ -1,0 +1,19 @@
+<app-navbar></app-navbar>
+<main class="home-main">
+  <h1 class="page-title">Student Submissions</h1>
+  <div class="profile-card" style="max-width:800px;">
+    <div class="manage-lesson-item" style="flex-direction:column; align-items:flex-start;" *ngFor="let s of submissions">
+      <strong>{{ s.student.name }}</strong> ({{ s.student.email }})
+      <p style="margin:8px 0;">{{ s.submissionText }}</p>
+      <a *ngIf="s.fileUrl" [href]="'http://localhost:5000/uploads/' + s.fileUrl" target="_blank">View File</a>
+      <div style="margin-top:10px; width:100%;">
+  <textarea placeholder="Feedback (optional)" [(ngModel)]="feedbacks[s._id]" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; margin-bottom:10px; font-family:'Poppins', sans-serif; font-size:13px;"></textarea>
+  <div style="display:flex; gap:10px;">
+    <input type="number" min="0" max="100" placeholder="Grade" [(ngModel)]="grades[s._id]" style="width:80px; padding:8px; border-radius:8px; border:1px solid #ddd;">
+    <button class="btn-manage" (click)="saveGrade(s._id)">Save Grade</button>
+  </div>
+</div>
+    </div>
+    <p *ngIf="submissions.length === 0">No submissions yet.</p>
+  </div>
+</main>
